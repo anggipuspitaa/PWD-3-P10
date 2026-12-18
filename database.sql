@@ -1,0 +1,21 @@
+CREATE DATABASE IF NOT EXISTS db_hewan;
+USE db_hewan;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS hewan (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  umur INT NOT NULL,
+  jenis ENUM('Kucing','Anjing') NOT NULL
+);
+
+INSERT INTO hewan (nama, umur, jenis) VALUES
+('Tom', 3, 'Kucing'),
+('Bobby', 5, 'Anjing');
